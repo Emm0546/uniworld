@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5f8ff" />
+    <meta
+      name="description"
+      content="UniWorld — Your campus. Your people. Your world."
+    />
+    <title>UniWorld — Your campus, your people</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a
+          class="brand"
+          data-page="home"
+          href="#home"
+          aria-label="UniWorld home"
+        >
+          <span class="brand-mark" aria-hidden="true"
+            ><span></span><span></span
+          ></span>
+          <span class="brand-name">UniWorld</span>
+        </a>
+        <div class="campus-label">YOUR CAMPUS</div>
+        <div class="campus-picker">
+          <span class="campus-dot"></span
+          ><span>Institut Universitaire d'Abidjan</span
+          ><span class="chevron">⌄</span>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-page="home">
+            <span class="nav-icon">⌂</span> Home
+          </button>
+          <button class="nav-item" data-page="communities">
+            <span class="nav-icon">◎</span> Communities
+          </button>
+          <button class="nav-item" data-page="events">
+            <span class="nav-icon">▦</span> Events
+          </button>
+          <button class="nav-item" data-page="explore">
+            <span class="nav-icon">⌕</span> Explore
+          </button>
+          <button class="nav-item" data-page="friends">
+            <span class="nav-icon">♧</span> Friends
+            <span class="nav-count" id="friendRequestCount">2</span>
+          </button>
+          <button class="nav-item" data-page="messages">
+            <span class="nav-icon">✉</span> Messages
+            <span class="nav-count">2</span>
+          </button>
+          <button class="nav-item" data-page="timetable">
+            <span class="nav-icon">▤</span> Timetable
+          </button>
+          <button class="nav-item" data-page="notifications">
+            <span class="nav-icon">♧</span> Notifications
+            <span class="nav-count">3</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="mini-profile">
+            <div class="avatar avatar-blue">N</div>
+            <div><strong>Nasee</strong><small>Student account</small></div>
+            <button class="more-button" aria-label="More profile options">
+              ···
+            </button>
+          </div>
+          <button class="nav-item" data-page="profile">
+            <span class="nav-icon">◯</span> My profile
+          </button>
+          <button class="nav-item" id="themeToggle">
+            <span class="nav-icon">◐</span> Switch appearance
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark small" aria-hidden="true"
+              ><span></span><span></span></span
+            ><strong>UniWorld</strong>
+          </div>
+          <div class="topbar-campus">
+            IUA <span class="verified-dot">✓</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" aria-label="Search" data-page="explore">
+              ⌕</button
+            ><button
+              class="icon-button messages-shortcut"
+              aria-label="Messages"
+              data-page="messages"
+            >
+              ✉<i></i></button
+            ><button
+              class="icon-button notification-button"
+              aria-label="Notifications"
+              data-page="notifications"
+            >
+              ♧<i></i>
+            </button>
+            <button
+              class="icon-button"
+              id="themeToggleTop"
+              aria-label="Switch appearance"
+            >
+              ◐
+            </button>
+            <div class="avatar avatar-blue">N</div>
+          </div>
+        </header>
+
+        <section class="page active" id="page-home">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">THURSDAY, NOVEMBER 26</p>
+              <h1>Your campus, <span>your world.</span></h1>
+              <p class="subheading">See what's happening around you.</p>
+            </div>
+            <button class="primary-button compose-top" id="openComposer">
+              ＋ Create post
+            </button>
+          </div>
+          <div class="content-grid">
+            <div class="feed-column">
+              <section class="stories-panel panel">
+                <div class="section-heading">
+                  <h2>Campus circles</h2>
+                  <button class="text-button" data-page="explore">
+                    See all
+                  </button>
+                </div>
+                <div class="stories">
+                  <button class="story">
+                    <span class="story-ring add-story"><span>＋</span></span
+                    ><small>Your story</small>
+                  </button>
+                  <button class="story">
+                    <span class="story-ring"
+                      ><span class="avatar avatar-coral">A</span></span
+                    ><small>Awa</small>
+                  </button>
+                  <button class="story">
+                    <span class="story-ring"
+                      ><span class="avatar avatar-purple">I</span></span
+                    ><small>Ibrahim</small>
+                  </button>
+                  <button class="story">
+                    <span class="story-ring"
+                      ><span class="avatar avatar-gold">S</span></span
+                    ><small>Sarah</small>
+                  </button>
+                  <button class="story">
+                    <span class="story-ring"
+                      ><span class="avatar avatar-green">M</span></span
+                    ><small>Moussa</small>
+                  </button>
+                </div>
+              </section>
+
+              <section class="composer panel">
+                <div class="avatar avatar-blue">N</div>
+                <button class="composer-input" id="openComposerInline">
+                  What's happening on campus?
+                </button>
+                <button
+                  class="composer-photo"
+                  id="openComposerPhoto"
+                  aria-label="Add a photo"
+                >
+                  ▧
+                </button>
+              </section>
+
+              <div class="feed-toolbar">
+                <h2>Campus feed</h2>
+                <button class="filter-button">For you <span>⌄</span></button>
+              </div>
+              <div id="feedList" class="feed-list">
+                <article class="post panel">
+                  <div class="post-header">
+                    <div class="avatar avatar-coral">A</div>
+                    <div class="post-author">
+                      <strong
+                        >Awa Koné <span class="verified-badge">✓</span></strong
+                      ><small>Licence 2 · Informatique · 24 min ago</small>
+                    </div>
+                    <button class="more-button" aria-label="Post options">
+                      ···
+                    </button>
+                  </div>
+                  <p class="post-copy">
+                    Anyone going to the library this afternoon? Looking for a
+                    study buddy 📚
+                  </p>
+                  <div class="post-tags">
+                    <span>#StudyTogether</span><span>#IUA</span>
+                  </div>
+                  <div class="post-actions">
+                    <button class="like-button" aria-label="Like post">
+                      ♡ <span>18</span></button
+                    ><button class="comment-button">
+                      ◯ <span>4 comments</span></button
+                    ><button class="share-button" aria-label="Share post">
+                      ↗
+                    </button>
+                  </div>
+                </article>
+                <article class="post panel">
+                  <div class="post-header">
+                    <div class="avatar avatar-purple">I</div>
+                    <div class="post-author">
+                      <strong
+                        >Ibrahim Traoré
+                        <span class="verified-badge">✓</span></strong
+                      ><small>Licence 3 · Business · 1 hr ago</small>
+                    </div>
+                    <button class="more-button" aria-label="Post options">
+                      ···
+                    </button>
+                  </div>
+                  <p class="post-copy">
+                    Big ideas start with small conversations. Who's building
+                    something interesting this semester? 🚀
+                  </p>
+                  <div class="post-tags">
+                    <span>#Entrepreneurship</span><span>#StudentLife</span>
+                  </div>
+                  <div class="post-actions">
+                    <button class="like-button" aria-label="Like post">
+                      ♡ <span>32</span></button
+                    ><button class="comment-button">
+                      ◯ <span>9 comments</span></button
+                    ><button class="share-button" aria-label="Share post">
+                      ↗
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <aside class="right-column">
+              <section class="welcome-card">
+                <div class="welcome-orb orb-one"></div>
+                <div class="welcome-orb orb-two"></div>
+                <p class="eyebrow">WELCOME TO YOUR CAMPUS</p>
+                <h2>Good to have you here.</h2>
+                <p>
+                  Meet people, find your circles and make university life count.
+                </p>
+                <div class="welcome-footer">
+                  <span class="online-dot"></span> Your student community starts
+                  here
+                </div>
+              </section>
+              <section class="panel side-panel">
+                <div class="section-heading">
+                  <h2>Popular communities</h2>
+                  <button class="text-button" data-page="communities">
+                    View all
+                  </button>
+                </div>
+                <a
+                  class="community-row"
+                  data-page="communities"
+                  href="#communities"
+                  ><span class="community-icon icon-code">&lt;/&gt;</span
+                  ><span
+                    ><strong>IUA Tech Club</strong
+                    ><small>248 members</small></span
+                  ><span class="row-arrow">›</span></a
+                ><a
+                  class="community-row"
+                  data-page="communities"
+                  href="#communities"
+                  ><span class="community-icon icon-business">↗</span
+                  ><span
+                    ><strong>Young Entrepreneurs</strong
+                    ><small>186 members</small></span
+                  ><span class="row-arrow">›</span></a
+                ><a
+                  class="community-row"
+                  data-page="communities"
+                  href="#communities"
+                  ><span class="community-icon icon-football">◉</span
+                  ><span
+                    ><strong>Football at IUA</strong
+                    ><small>132 members</small></span
+                  ><span class="row-arrow">›</span></a
+                >
+              </section>
+              <section class="panel side-panel">
+                <div class="section-heading">
+                  <h2>Coming up</h2>
+                  <button class="text-button" data-page="events">
+                    All events
+                  </button>
+                </div>
+                <div class="event-mini">
+                  <div class="date-tile">
+                    <strong>29</strong><small>NOV</small>
+                  </div>
+                  <div>
+                    <strong>Campus tech meetup</strong
+                    ><small>Saturday · 3:00 PM</small
+                    ><span class="event-location">IUA · Main campus</span>
+                  </div>
+                </div>
+                <div class="event-mini">
+                  <div class="date-tile">
+                    <strong>03</strong><small>DEC</small>
+                  </div>
+                  <div>
+                    <strong>End-of-semester games</strong
+                    ><small>Wednesday · 1:00 PM</small
+                    ><span class="event-location">Student courtyard</span>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page placeholder-page" id="page-communities">
+          <p class="eyebrow">FIND YOUR PEOPLE</p>
+          <h1>Communities</h1>
+          <p class="subheading">
+            The places where shared interests turn into friendships.
+          </p>
+          <div class="placeholder-grid">
+            <div class="placeholder-card">
+              <span class="community-icon icon-code">&lt;/&gt;</span>
+              <h3>IUA Tech Club</h3>
+              <p>Technology, coding and building things together.</p>
+              <button class="outline-button join-button">Join community</button>
+            </div>
+            <div class="placeholder-card">
+              <span class="community-icon icon-business">↗</span>
+              <h3>Young Entrepreneurs</h3>
+              <p>Ideas, business and student founders.</p>
+              <button class="outline-button join-button">Join community</button>
+            </div>
+            <div class="placeholder-card">
+              <span class="community-icon icon-football">◉</span>
+              <h3>Football at IUA</h3>
+              <p>Find your team and follow campus matches.</p>
+              <button class="outline-button join-button">Join community</button>
+            </div>
+          </div>
+        </section>
+        <section class="page placeholder-page" id="page-events">
+          <p class="eyebrow">WHAT'S HAPPENING</p>
+          <h1>Campus events</h1>
+          <p class="subheading">
+            Discover activities and make plans with your people.
+          </p>
+          <div class="placeholder-card event-feature">
+            <div class="date-tile large">
+              <strong>29</strong><small>NOV</small>
+            </div>
+            <div>
+              <h3>Campus tech meetup</h3>
+              <p>
+                Meet fellow students interested in technology, products and
+                innovation.
+              </p>
+              <small>Saturday · 3:00 PM · IUA Main campus</small>
+            </div>
+          </div>
+        </section>
+        <section class="page placeholder-page" id="page-explore">
+          <p class="eyebrow">MEET YOUR CAMPUS</p>
+          <h1>Explore</h1>
+          <p class="subheading">
+            Discover students, communities and things happening at IUA.
+          </p>
+          <div class="search-box">
+            <span>⌕</span
+            ><input
+              id="exploreSearch"
+              type="search"
+              placeholder="Search people or communities"
+            />
+          </div>
+          <div class="placeholder-card explore-interests">
+            <h3>Start with your interests</h3>
+            <p>Technology · Entrepreneurship · Sports · Music · Arts</p>
+          </div>
+          <div class="friends-section-heading explore-people-heading">
+            <h2>Students you may know</h2>
+            <p>Discover people from your campus.</p>
+          </div>
+          <div class="people-grid" id="discoverPeopleList"></div>
+        </section>
+
+        <section class="page friends-page" id="page-friends">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR CAMPUS CIRCLE</p>
+              <h1>Friends<span>.</span></h1>
+              <p class="subheading">
+                Build your circle, one connection at a time.
+              </p>
+            </div>
+            <button class="primary-button" id="findFriendsButton">
+              ＋ Find students
+            </button>
+          </div>
+          <div
+            class="friends-tabs"
+            role="tablist"
+            aria-label="Friends sections"
+          >
+            <button class="friends-tab active" data-friend-tab="requests">
+              Requests <span id="requestsTabCount">2</span>
+            </button>
+            <button class="friends-tab" data-friend-tab="friends">
+              My friends <span id="myFriendsCount">3</span>
+            </button>
+            <button class="friends-tab" data-friend-tab="sent">Sent</button>
+          </div>
+          <div class="friends-section" id="friendRequestsSection">
+            <div class="friends-section-heading">
+              <h2>Friend requests</h2>
+              <p>People who would like to connect with you.</p>
+            </div>
+            <div class="people-grid" id="friendRequestsList"></div>
+          </div>
+          <div class="friends-section" id="myFriendsSection" hidden>
+            <div class="friends-section-heading">
+              <h2>Your friends</h2>
+              <p>
+                Only accepted friends can start private conversations with you.
+              </p>
+            </div>
+            <div class="people-grid" id="myFriendsList"></div>
+          </div>
+          <div class="friends-section" id="sentRequestsSection" hidden>
+            <div class="friends-section-heading">
+              <h2>Sent requests</h2>
+              <p>Requests waiting for a response.</p>
+            </div>
+            <div class="people-grid" id="sentRequestsList"></div>
+          </div>
+        </section>
+
+        <section class="page messages-page" id="page-messages">
+          <div class="page-heading messages-heading">
+            <div>
+              <p class="eyebrow">YOUR CONVERSATIONS</p>
+              <h1>Messages<span>.</span></h1>
+              <p class="subheading">
+                Catch up with the friends you’ve made on campus.
+              </p>
+            </div>
+            <button class="primary-button" id="newMessageButton">
+              ＋ New message
+            </button>
+          </div>
+          <div class="messages-layout panel">
+            <aside class="conversation-list">
+              <div class="conversation-list-heading">
+                <h2>Inbox</h2>
+                <span class="friends-only-label">FRIENDS ONLY</span>
+              </div>
+              <label class="message-search"
+                ><span>⌕</span
+                ><input
+                  id="messageSearch"
+                  type="search"
+                  placeholder="Search conversations"
+              /></label>
+              <div class="conversation-items" id="conversationItems">
+                <button
+                  class="conversation-item active"
+                  data-conversation="awa"
+                >
+                  <span class="avatar avatar-coral"
+                    >A<span class="presence-dot"></span
+                  ></span>
+                  <span class="conversation-meta"
+                    ><strong>Awa Koné <i class="unread-dot"></i></strong
+                    ><small>Are we still meeting at the library?</small></span
+                  >
+                  <span class="conversation-time">2m</span>
+                </button>
+                <button class="conversation-item" data-conversation="ibrahim">
+                  <span class="avatar avatar-purple">I</span>
+                  <span class="conversation-meta"
+                    ><strong>Ibrahim Traoré</strong
+                    ><small>That project idea sounds good!</small></span
+                  >
+                  <span class="conversation-time">1h</span>
+                </button>
+                <button class="conversation-item" data-conversation="sarah">
+                  <span class="avatar avatar-gold">S</span>
+                  <span class="conversation-meta"
+                    ><strong>Sarah Kouassi</strong
+                    ><small>Thanks for sharing the notes 😊</small></span
+                  >
+                  <span class="conversation-time">Yesterday</span>
+                </button>
+              </div>
+              <div class="friends-only-note">
+                <span>♧</span>
+                <p>
+                  <strong>Your inbox, your circle.</strong><br />Only students
+                  you’ve accepted as friends can message you.
+                </p>
+              </div>
+            </aside>
+            <section class="chat-panel" aria-label="Conversation">
+              <header class="chat-header">
+                <div class="chat-person">
+                  <div class="avatar avatar-coral" id="chatAvatar">
+                    A<span class="presence-dot"></span>
+                  </div>
+                  <div>
+                    <strong id="chatName"
+                      >Awa Koné <span class="verified-badge">✓</span></strong
+                    ><small id="chatStatus">Online · Your friend</small>
+                  </div>
+                </div>
+                <button
+                  class="icon-button chat-options"
+                  aria-label="Conversation options"
+                >
+                  ···
+                </button>
+              </header>
+              <div class="chat-history" id="chatHistory" aria-live="polite">
+                <div class="chat-day-label">TODAY</div>
+                <div class="message-row received">
+                  <div class="message-bubble">
+                    Hey! Are you still planning to study at the library this
+                    afternoon?
+                  </div>
+                  <small>14:32</small>
+                </div>
+                <div class="message-row sent">
+                  <div class="message-bubble">
+                    Yes! I should be there around 3. Want to join?
+                  </div>
+                  <small>14:34</small>
+                </div>
+                <div class="message-row received">
+                  <div class="message-bubble">
+                    Perfect. Are we still meeting at the library?
+                  </div>
+                  <small>14:36</small>
+                </div>
+              </div>
+              <form class="chat-compose" id="chatCompose">
+                <input
+                  id="chatInput"
+                  type="text"
+                  placeholder="Message Awa..."
+                  autocomplete="off"
+                  aria-label="Write a message"
+                />
+                <button
+                  class="send-button"
+                  type="submit"
+                  aria-label="Send message"
+                >
+                  ↑
+                </button>
+              </form>
+              <p class="chat-encryption-note">
+                Messages are shown in this local prototype only.
+              </p>
+            </section>
+          </div>
+        </section>
+        <section class="page timetable-page" id="page-timetable">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR ACADEMIC WEEK</p>
+              <h1>My timetable<span>.</span></h1>
+              <p class="subheading">
+                Keep track of classes, study sessions and important dates.
+              </p>
+            </div>
+            <button class="primary-button" id="addReminderButton">
+              ＋ Add reminder
+            </button>
+          </div>
+
+          <div class="timetable-overview">
+            <section class="panel timetable-next">
+              <div>
+                <p class="eyebrow">UP NEXT · SAMPLE SCHEDULE</p>
+                <h2>Introduction to Programming</h2>
+                <p>Today · 10:00 AM – 12:00 PM</p>
+                <span class="timetable-location">Room B204 · Main campus</span>
+              </div>
+              <span class="next-class-icon">▤</span>
+            </section>
+            <section class="panel timetable-summary">
+              <span class="summary-icon">◷</span>
+              <div>
+                <strong>2 classes</strong><small>Scheduled today</small>
+              </div>
+            </section>
+            <section class="panel timetable-summary">
+              <span class="summary-icon">▣</span>
+              <div>
+                <strong>1 reminder</strong><small>Coming up this week</small>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel timetable-section">
+            <div class="section-heading">
+              <div>
+                <h2>Weekly schedule</h2>
+                <p class="subheading">Monday – Friday · Example timetable</p>
+              </div>
+              <span class="schedule-label">DEMO DATA</span>
+            </div>
+            <div class="timetable-days">
+              <article class="timetable-day">
+                <h3>Monday <small>24 NOV</small></h3>
+                <div class="timetable-class">
+                  <strong>Mathematics</strong><span>08:00 – 10:00</span
+                  ><small>Room A102</small>
+                </div>
+                <div class="timetable-class class-blue">
+                  <strong>Computer Science</strong><span>13:00 – 15:00</span
+                  ><small>Lab 2</small>
+                </div>
+              </article>
+              <article class="timetable-day">
+                <h3>Tuesday <small>25 NOV</small></h3>
+                <div class="timetable-class class-purple">
+                  <strong>Database Systems</strong><span>10:00 – 12:00</span
+                  ><small>Room B204</small>
+                </div>
+              </article>
+              <article class="timetable-day today">
+                <h3>Wednesday <small>26 NOV · TODAY</small></h3>
+                <div class="timetable-class class-blue">
+                  <strong>Introduction to Programming</strong
+                  ><span>10:00 – 12:00</span><small>Room B204</small>
+                </div>
+                <div class="timetable-class class-gold">
+                  <strong>Academic English</strong><span>14:00 – 16:00</span
+                  ><small>Room C105</small>
+                </div>
+              </article>
+              <article class="timetable-day">
+                <h3>Thursday <small>27 NOV</small></h3>
+                <div class="timetable-class class-green">
+                  <strong>Web Development</strong><span>08:00 – 10:00</span
+                  ><small>Computer Lab</small>
+                </div>
+              </article>
+              <article class="timetable-day">
+                <h3>Friday <small>28 NOV</small></h3>
+                <div class="timetable-class class-purple">
+                  <strong>Project Management</strong><span>09:00 – 11:00</span
+                  ><small>Room A201</small>
+                </div>
+              </article>
+            </div>
+            <p class="timetable-disclaimer">
+              This is sample content for the UniWorld prototype, not an official
+              IUA timetable.
+            </p>
+          </section>
+
+          <div class="timetable-bottom-grid">
+            <section class="panel timetable-section">
+              <div class="section-heading">
+                <h2>Personal reminders</h2>
+                <span class="schedule-label">ONLY YOU</span>
+              </div>
+              <div class="timetable-reminder-row">
+                <span class="reminder-dot"></span>
+                <div>
+                  <strong>Finish programming assignment</strong
+                  ><small>Friday · 5:00 PM</small>
+                </div>
+              </div>
+              <div class="timetable-reminder-row">
+                <span class="reminder-dot reminder-purple"></span>
+                <div>
+                  <strong>Prepare for database quiz</strong
+                  ><small>Monday · 9:00 AM</small>
+                </div>
+              </div>
+            </section>
+            <section class="panel timetable-section">
+              <div class="section-heading">
+                <h2>Academic updates</h2>
+                <span class="schedule-label">OFFICIAL</span>
+              </div>
+              <div class="timetable-notice">
+                <strong>No official updates yet</strong>
+                <p>
+                  When authorized university staff publish timetable changes,
+                  they will appear here.
+                </p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page notifications-page" id="page-notifications">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">STAY IN THE LOOP</p>
+              <h1>Notifications<span>.</span></h1>
+              <p class="subheading">
+                Important updates from your campus and your circle.
+              </p>
+            </div>
+            <button class="outline-button" id="markAllReadButton">
+              Mark all as read
+            </button>
+          </div>
+          <section class="panel notification-list">
+            <h2 class="notification-group-heading">Today</h2>
+            <article class="notification-item notification-unread">
+              <span class="notification-icon academic-icon">▤</span>
+              <div>
+                <strong>Timetable reminder</strong>
+                <p>
+                  Introduction to Programming is scheduled for 10:00 AM in Room
+                  B204.
+                </p>
+                <small>Academic · 20 minutes ago</small>
+              </div>
+              <span class="notification-unread-dot"></span>
+            </article>
+            <article class="notification-item notification-unread">
+              <span class="notification-icon social-icon">♧</span>
+              <div>
+                <strong>Awa Koné sent you a friend request</strong>
+                <p>Connect with Awa and grow your campus circle.</p>
+                <small>Social · 1 hour ago</small>
+              </div>
+              <span class="notification-unread-dot"></span>
+            </article>
+            <h2 class="notification-group-heading">Earlier</h2>
+            <article class="notification-item">
+              <span class="notification-icon event-icon">▦</span>
+              <div>
+                <strong>Campus tech meetup</strong>
+                <p>
+                  There's an upcoming student meetup on Saturday at 3:00 PM.
+                </p>
+                <small>Events · Yesterday</small>
+              </div>
+            </article>
+            <article class="notification-item">
+              <span class="notification-icon social-icon">♡</span>
+              <div>
+                <strong>Your post received 18 likes</strong>
+                <p>Students are engaging with your campus update.</p>
+                <small>Social · Yesterday</small>
+              </div>
+            </article>
+          </section>
+          <p class="notification-disclaimer">
+            Notifications shown here are examples for the local prototype.
+          </p>
+        </section>
+
+        <section class="page placeholder-page" id="page-profile">
+          <p class="eyebrow">YOUR SPACE</p>
+          <h1>My profile</h1>
+          <div class="profile-preview panel">
+            <div class="avatar avatar-blue profile-avatar">N</div>
+            <div>
+              <h2>Nasee</h2>
+              <p>Institut Universitaire d'Abidjan · Student</p>
+              <span class="verified-badge">✓ Student profile</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="active" data-page="home">
+        <span>⌂</span><small>Home</small>
+      </button>
+      <button data-page="friends"><span>♧</span><small>Friends</small></button>
+      <button data-page="messages">
+        <span>✉</span><small>Messages</small>
+      </button>
+      <button data-page="explore"><span>⌕</span><small>Explore</small></button>
+      <button data-page="profile"><span>◯</span><small>Profile</small></button>
+      <details class="mobile-more-menu">
+        <summary><span>•••</span><small>More</small></summary>
+        <div class="mobile-more-links" aria-label="More pages">
+          <button data-page="communities"><span>◎</span> Communities</button>
+          <button data-page="events"><span>▦</span> Events</button>
+          <button data-page="timetable"><span>▤</span> Timetable</button>
+          <button data-page="notifications">
+            <span>♧</span> Notifications
+          </button>
+        </div>
+      </details>
+    </nav>
+
+    <div class="modal-backdrop" id="composerModal" aria-hidden="true">
+      <section
+        class="composer-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="composerTitle"
+      >
+        <div class="modal-header">
+          <h2 id="composerTitle">Create a post</h2>
+          <button class="close-modal" id="closeComposer" aria-label="Close">
+            ×
+          </button>
+        </div>
+        <div class="modal-user">
+          <div class="avatar avatar-blue">N</div>
+          <div><strong>Nasee</strong><small>Posting to IUA campus</small></div>
+        </div>
+        <textarea
+          id="postText"
+          placeholder="What's happening on campus?"
+          maxlength="500"
+        ></textarea>
+        <div class="modal-footer">
+          <span id="charCount">0 / 500</span
+          ><button class="primary-button" id="publishPost" disabled>
+            Share post
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
