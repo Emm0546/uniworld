@@ -2187,3 +2187,78 @@ body.dark .outline-button {
   margin-top: 6px;
   flex: none;
 }
+
+/* Timetable-first home + WhatsApp sharing */
+.today-card {
+  margin-bottom: 22px;
+}
+.today-card .primary-button {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: none;
+}
+.today-card .outline-button,
+body.dark .today-card .outline-button {
+  margin: 0;
+  background: transparent;
+  border-color: #ffffff66;
+  color: #fff;
+}
+.today-side {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  text-align: right;
+}
+.today-side strong {
+  font-size: 26px;
+}
+.today-side small {
+  color: #c8dcff;
+  font-size: 11px;
+}
+.today-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.heading-actions .outline-button {
+  margin: 0;
+}
+.timetable-notice .outline-button {
+  margin-top: 12px;
+}
+.avatar-button {
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 620px) {
+  .today-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .today-side {
+    justify-items: start;
+    text-align: left;
+    width: 100%;
+  }
+  .today-actions {
+    justify-content: flex-start;
+  }
+  .page-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .heading-actions {
+    flex-wrap: wrap;
+  }
+}

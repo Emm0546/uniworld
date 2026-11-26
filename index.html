@@ -44,11 +44,18 @@
           <button class="nav-item active" data-page="home">
             <span class="nav-icon">⌂</span> Home
           </button>
-          <button class="nav-item" data-page="communities">
-            <span class="nav-icon">◎</span> Communities
+          <button class="nav-item" data-page="timetable">
+            <span class="nav-icon">▤</span> Timetable
           </button>
           <button class="nav-item" data-page="events">
             <span class="nav-icon">▦</span> Events
+          </button>
+          <button class="nav-item" data-page="notifications">
+            <span class="nav-icon">♧</span> Notifications
+            <span class="nav-count">3</span>
+          </button>
+          <button class="nav-item" data-page="communities">
+            <span class="nav-icon">◎</span> Communities
           </button>
           <button class="nav-item" data-page="explore">
             <span class="nav-icon">⌕</span> Explore
@@ -60,13 +67,6 @@
           <button class="nav-item" data-page="messages">
             <span class="nav-icon">✉</span> Messages
             <span class="nav-count">2</span>
-          </button>
-          <button class="nav-item" data-page="timetable">
-            <span class="nav-icon">▤</span> Timetable
-          </button>
-          <button class="nav-item" data-page="notifications">
-            <span class="nav-icon">♧</span> Notifications
-            <span class="nav-count">3</span>
           </button>
         </nav>
         <div class="sidebar-bottom">
@@ -119,7 +119,13 @@
             >
               ◐
             </button>
-            <div class="avatar avatar-blue">N</div>
+            <button
+              class="avatar avatar-blue avatar-button"
+              data-page="profile"
+              aria-label="My profile"
+            >
+              N
+            </button>
           </div>
         </header>
 
@@ -127,13 +133,34 @@
           <div class="page-heading">
             <div>
               <p class="eyebrow">THURSDAY, NOVEMBER 26</p>
-              <h1>Your campus, <span>your world.</span></h1>
-              <p class="subheading">See what's happening around you.</p>
+              <h1>Your day, <span>at a glance.</span></h1>
+              <p class="subheading">
+                Classes, updates and campus life in one place.
+              </p>
             </div>
             <button class="primary-button compose-top" id="openComposer">
               ＋ Create post
             </button>
           </div>
+          <section class="timetable-next today-card">
+            <div>
+              <p class="eyebrow">UP NEXT</p>
+              <h2 id="todayClass">—</h2>
+              <p id="todayWhen"></p>
+              <span class="timetable-location" id="todayRoom"></span>
+            </div>
+            <div class="today-side">
+              <strong id="todayCount">0</strong><small>classes today</small>
+              <div class="today-actions">
+                <button class="primary-button" data-page="timetable">
+                  Open timetable
+                </button>
+                <button class="outline-button" id="shareNextButton">
+                  Share on WhatsApp
+                </button>
+              </div>
+            </div>
+          </section>
           <div class="content-grid">
             <div class="feed-column">
               <section class="stories-panel panel">
@@ -377,7 +404,12 @@
                 Meet fellow students interested in technology, products and
                 innovation.
               </p>
-              <small>Saturday · 3:00 PM · IUA Main campus</small>
+              <small>Saturday · 3:00 PM · IUA Main campus</small><br /><button
+                class="outline-button"
+                id="shareEventButton"
+              >
+                Share on WhatsApp
+              </button>
             </div>
           </div>
         </section>
@@ -594,9 +626,13 @@
                 Keep track of classes, study sessions and important dates.
               </p>
             </div>
-            <button class="primary-button" id="addReminderButton">
-              ＋ Add reminder
-            </button>
+            <div class="heading-actions">
+              <button class="outline-button" id="shareWeekButton">
+                Share on WhatsApp</button
+              ><button class="primary-button" id="addReminderButton">
+                ＋ Add reminder
+              </button>
+            </div>
           </div>
 
           <div class="timetable-overview">
@@ -709,11 +745,14 @@
                 <span class="schedule-label">OFFICIAL</span>
               </div>
               <div class="timetable-notice">
-                <strong>No official updates yet</strong>
+                <strong>Room change · Database Systems</strong>
                 <p>
-                  When authorized university staff publish timetable changes,
-                  they will appear here.
+                  Tuesday's class moves from Room B204 to Room B206. Sample
+                  update for the prototype.
                 </p>
+                <button class="outline-button" id="shareUpdateButton">
+                  Share to class group
+                </button>
               </div>
             </section>
           </div>
@@ -799,21 +838,21 @@
       <button class="active" data-page="home">
         <span>⌂</span><small>Home</small>
       </button>
-      <button data-page="friends"><span>♧</span><small>Friends</small></button>
-      <button data-page="messages">
-        <span>✉</span><small>Messages</small>
+      <button data-page="timetable">
+        <span>▤</span><small>Timetable</small>
       </button>
-      <button data-page="explore"><span>⌕</span><small>Explore</small></button>
-      <button data-page="profile"><span>◯</span><small>Profile</small></button>
+      <button data-page="events"><span>▦</span><small>Events</small></button>
+      <button data-page="notifications">
+        <span>♧</span><small>Alerts</small>
+      </button>
       <details class="mobile-more-menu">
         <summary><span>•••</span><small>More</small></summary>
         <div class="mobile-more-links" aria-label="More pages">
+          <button data-page="explore"><span>⌕</span> Explore</button>
+          <button data-page="friends"><span>♧</span> Friends</button>
           <button data-page="communities"><span>◎</span> Communities</button>
-          <button data-page="events"><span>▦</span> Events</button>
-          <button data-page="timetable"><span>▤</span> Timetable</button>
-          <button data-page="notifications">
-            <span>♧</span> Notifications
-          </button>
+          <button data-page="messages"><span>✉</span> Messages</button>
+          <button data-page="profile"><span>◯</span> My profile</button>
         </div>
       </details>
     </nav>

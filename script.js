@@ -22,7 +22,9 @@ function showPage(name) {
   if (moreSummary)
     moreSummary.classList.toggle(
       "active",
-      ["communities", "events", "timetable", "notifications"].includes(name),
+      ["explore", "friends", "communities", "messages", "profile"].includes(
+        name,
+      ),
     );
   if (name === "timetable") renderTimetable();
   window.scrollTo(0, 0);
@@ -693,6 +695,30 @@ const weekPlan = [
   ],
 ];
 
+let shareNextText = "";
+
+/* WHATSAPP: UniWorld spreads through the class groups students already use. */
+function shareWhatsApp(text) {
+  const link = location.href.split("#")[0];
+  const message = `${text}\nFollow schedule changes on UniWorld: ${link}`;
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(message),
+    "_blank",
+    "noopener",
+  );
+}
+
+function weekText() {
+  const names = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+  return weekPlan
+    .map(
+      (day, i) =>
+        `${names[i]}: ` +
+        day.map((c) => `${c.t} ${c.s}–${c.e} (${c.r})`).join(", "),
+    )
+    .join("\n");
+}
+
 function renderTimetable() {
   const wrap = document.querySelector(".timetable-days");
   if (!wrap) return;
@@ -746,14 +772,23 @@ function renderTimetable() {
         : next.off === 1
           ? "Tomorrow"
           : fmt(dayDate(next.off), { weekday: "long" });
-    document.querySelector(".timetable-next h2").textContent = next.t;
-    document.querySelector(".timetable-next p:not(.eyebrow)").textContent =
+    document.querySelector("#page-timetable .timetable-next h2").textContent =
+      next.t;
+    document.querySelector(
+      "#page-timetable .timetable-next p:not(.eyebrow)",
+    ).textContent = `${when} · ${next.s} – ${next.e}`;
+    document.querySelector("#page-timetable .timetable-location").textContent =
+      `${next.r} · Main campus`;
+    shareNextText = `Next class: ${next.t} · ${when} ${next.s}–${next.e} · ${next.r}`;
+    document.getElementById("todayClass").textContent = next.t;
+    document.getElementById("todayWhen").textContent =
       `${when} · ${next.s} – ${next.e}`;
-    document.querySelector(".timetable-location").textContent =
+    document.getElementById("todayRoom").textContent =
       `${next.r} · Main campus`;
   }
 
   const todayCount = dow < 5 ? weekPlan[dow].length : 0;
+  document.getElementById("todayCount").textContent = todayCount;
   const strongs = document.querySelectorAll(".timetable-summary strong");
   strongs[0].textContent = `${todayCount} ${todayCount === 1 ? "class" : "classes"}`;
   const reminders = document.querySelectorAll(".timetable-reminder-row").length;
@@ -789,3 +824,24 @@ document.getElementById("markAllReadButton")?.addEventListener("click", () => {
   document.querySelector(".notification-button i")?.remove();
   showToast("All notifications marked as read.");
 });
+
+document
+  .getElementById("shareNextButton")
+  ?.addEventListener("click", () => shareWhatsApp(shareNextText));
+document
+  .getElementById("shareWeekButton")
+  ?.addEventListener("click", () =>
+    shareWhatsApp("This week's timetable:\n" + weekText()),
+  );
+document
+  .getElementById("shareUpdateButton")
+  ?.addEventListener("click", () =>
+    shareWhatsApp(
+      "Room change: Database Systems moves from B204 to B206 on Tuesday.",
+    ),
+  );
+document
+  .getElementById("shareEventButton")
+  ?.addEventListener("click", () =>
+    shareWhatsApp("Campus tech meetup · Saturday 3:00 PM · IUA Main campus"),
+  );
