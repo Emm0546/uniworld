@@ -125,7 +125,7 @@ feedList.addEventListener("click", (event) => {
 document.querySelectorAll(".join-button").forEach((button) =>
   button.addEventListener("click", () => {
     const joined = button.classList.toggle("joined");
-    button.textContent = joined ? "✓ Joined" : "Join community";
+    button.textContent = joined ? T("✓ Joined") : T("Join community");
 
     showToast(
       joined
@@ -184,7 +184,7 @@ if (searchInput)
 let toastTimer;
 
 function showToast(message) {
-  toast.textContent = message;
+  toast.textContent = T(message);
   toast.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
@@ -442,7 +442,7 @@ function personCard(person, mode) {
   if (mode === "incoming") {
     const accept = document.createElement("button");
     accept.className = "person-primary";
-    accept.textContent = "Accept";
+    accept.textContent = T("Accept");
 
     accept.addEventListener("click", () => {
       friendRequests = friendRequests.filter((id) => id !== person.id);
@@ -455,7 +455,7 @@ function personCard(person, mode) {
 
     const decline = document.createElement("button");
     decline.className = "person-secondary";
-    decline.textContent = "Decline";
+    decline.textContent = T("Decline");
 
     decline.addEventListener("click", () => {
       friendRequests = friendRequests.filter((id) => id !== person.id);
@@ -467,7 +467,7 @@ function personCard(person, mode) {
   } else if (mode === "friend") {
     const message = document.createElement("button");
     message.className = "person-primary";
-    message.textContent = "Message";
+    message.textContent = T("Message");
 
     message.addEventListener("click", () => {
       showPage("messages");
@@ -481,7 +481,7 @@ function personCard(person, mode) {
 
     const remove = document.createElement("button");
     remove.className = "person-secondary";
-    remove.textContent = "Remove";
+    remove.textContent = T("Remove");
 
     remove.addEventListener("click", () => {
       acceptedFriends = acceptedFriends.filter((id) => id !== person.id);
@@ -493,12 +493,12 @@ function personCard(person, mode) {
   } else if (mode === "sent") {
     const status = document.createElement("div");
     status.className = "person-status";
-    status.textContent = "Request sent · Pending";
+    status.textContent = T("Request sent · Pending");
     actions.append(status);
   } else {
     const status = document.createElement("div");
     status.className = "person-status";
-    status.textContent = "You are already connected";
+    status.textContent = T("You are already connected");
     actions.append(status);
   }
 
@@ -602,7 +602,7 @@ function renderDiscoverPeople() {
       card.querySelector(".person-actions").textContent =
         "Request received · View requests";
     } else {
-      card.querySelector(".person-actions").textContent = "Already friends";
+      card.querySelector(".person-actions").textContent = T("Already friends");
     }
 
     container.append(card);
@@ -700,7 +700,7 @@ let shareNextText = "";
 /* WHATSAPP: UniWorld spreads through the class groups students already use. */
 function shareWhatsApp(text) {
   const link = location.href.split("#")[0];
-  const message = `${text}\nFollow schedule changes on UniWorld: ${link}`;
+  const message = `${text}\n${T("Follow schedule changes on UniWorld:")} ${link}`;
   window.open(
     "https://wa.me/?text=" + encodeURIComponent(message),
     "_blank",
@@ -709,12 +709,15 @@ function shareWhatsApp(text) {
 }
 
 function weekText() {
-  const names = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+  const names =
+    lang === "fr"
+      ? ["Lun", "Mar", "Mer", "Jeu", "Ven"]
+      : ["Mon", "Tue", "Wed", "Thu", "Fri"];
   return weekPlan
     .map(
       (day, i) =>
         `${names[i]}: ` +
-        day.map((c) => `${c.t} ${c.s}–${c.e} (${c.r})`).join(", "),
+        day.map((c) => `${T(c.t)} ${c.s}–${c.e} (${R(c.r)})`).join(", "),
     )
     .join("\n");
 }
@@ -726,7 +729,8 @@ function renderTimetable() {
   const dow = (now.getDay() + 6) % 7; // Monday = 0
   const dayDate = (offset) =>
     new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
-  const fmt = (d, o) => d.toLocaleDateString("en-GB", o);
+  const fmt = (d, o) =>
+    d.toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", o);
 
   wrap.replaceChildren();
   weekPlan.forEach((classes, i) => {
@@ -734,22 +738,22 @@ function renderTimetable() {
     const day = document.createElement("article");
     day.className = "timetable-day" + (i === dow ? " today" : "");
     const title = document.createElement("h3");
-    title.append(fmt(d, { weekday: "long" }));
+    title.append(cap(fmt(d, { weekday: "long" })));
     const sub = document.createElement("small");
     sub.textContent =
       fmt(d, { day: "numeric", month: "short" }).toUpperCase() +
-      (i === dow ? " · TODAY" : "");
+      (i === dow ? " · " + T("TODAY") : "");
     title.append(sub);
     day.append(title);
     classes.forEach((c) => {
       const el = document.createElement("div");
       el.className = ("timetable-class " + c.c).trim();
       const a = document.createElement("strong");
-      a.textContent = c.t;
+      a.textContent = T(c.t);
       const b = document.createElement("span");
       b.textContent = `${c.s} – ${c.e}`;
       const r = document.createElement("small");
-      r.textContent = c.r;
+      r.textContent = R(c.r);
       el.append(a, b, r);
       day.append(el);
     });
@@ -768,40 +772,43 @@ function renderTimetable() {
   if (next) {
     const when =
       next.off === 0
-        ? "Today"
+        ? T("Today")
         : next.off === 1
-          ? "Tomorrow"
-          : fmt(dayDate(next.off), { weekday: "long" });
+          ? T("Tomorrow")
+          : cap(fmt(dayDate(next.off), { weekday: "long" }));
     document.querySelector("#page-timetable .timetable-next h2").textContent =
-      next.t;
+      T(next.t);
     document.querySelector(
       "#page-timetable .timetable-next p:not(.eyebrow)",
     ).textContent = `${when} · ${next.s} – ${next.e}`;
     document.querySelector("#page-timetable .timetable-location").textContent =
-      `${next.r} · Main campus`;
-    shareNextText = `Next class: ${next.t} · ${when} ${next.s}–${next.e} · ${next.r}`;
-    document.getElementById("todayClass").textContent = next.t;
+      `${R(next.r)} · ${T("Main campus")}`;
+    shareNextText = `${T("Next class:")} ${T(next.t)} · ${when} ${next.s}–${next.e} · ${R(next.r)}`;
+    document.getElementById("todayClass").textContent = T(next.t);
     document.getElementById("todayWhen").textContent =
       `${when} · ${next.s} – ${next.e}`;
     document.getElementById("todayRoom").textContent =
-      `${next.r} · Main campus`;
+      `${R(next.r)} · ${T("Main campus")}`;
   }
 
   const todayCount = dow < 5 ? weekPlan[dow].length : 0;
   document.getElementById("todayCount").textContent = todayCount;
   const strongs = document.querySelectorAll(".timetable-summary strong");
-  strongs[0].textContent = `${todayCount} ${todayCount === 1 ? "class" : "classes"}`;
+  strongs[0].textContent = `${todayCount} ${T(todayCount === 1 ? "class" : "classes")}`;
   const reminders = document.querySelectorAll(".timetable-reminder-row").length;
-  strongs[1].textContent = `${reminders} ${reminders === 1 ? "reminder" : "reminders"}`;
+  strongs[1].textContent = `${reminders} ${T(reminders === 1 ? "reminder" : "reminders")}`;
 }
 
-document.querySelector("#page-home .eyebrow").textContent = new Date()
-  .toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  })
-  .toUpperCase();
+function setHomeDate() {
+  document.querySelector("#page-home .eyebrow").textContent = new Date()
+    .toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+    })
+    .toUpperCase();
+}
+setHomeDate();
 renderTimetable();
 
 document
@@ -831,17 +838,19 @@ document
 document
   .getElementById("shareWeekButton")
   ?.addEventListener("click", () =>
-    shareWhatsApp("This week's timetable:\n" + weekText()),
+    shareWhatsApp(T("This week's timetable:") + "\n" + weekText()),
   );
 document
   .getElementById("shareUpdateButton")
   ?.addEventListener("click", () =>
     shareWhatsApp(
-      "Room change: Database Systems moves from B204 to B206 on Tuesday.",
+      T("Room change: Database Systems moves from B204 to B206 on Tuesday."),
     ),
   );
 document
   .getElementById("shareEventButton")
   ?.addEventListener("click", () =>
-    shareWhatsApp("Campus tech meetup · Saturday 3:00 PM · IUA Main campus"),
+    shareWhatsApp(T("Campus tech meetup · Saturday 3:00 PM · IUA Main campus")),
   );
+
+setLang(lang);
