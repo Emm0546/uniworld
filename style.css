@@ -2274,6 +2274,7 @@ body.dark .today-card .outline-button {
   }
 }
 
+/* Phone overrides for the timetable: must stay at the END of the file so they win over the base rules */
 @media (max-width: 820px) {
   .timetable-overview {
     grid-template-columns: 1fr 1fr;
@@ -2295,5 +2296,90 @@ body.dark .today-card .outline-button {
     width: 34px;
     height: 34px;
     font-size: 16px;
+  }
+}
+
+/* Timetable on phones: one day at a time, with day tabs */
+.day-tabs {
+  display: none;
+}
+.day-empty {
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 820px) {
+  .day-tabs {
+    display: flex;
+    gap: 6px;
+    margin: 16px 0 4px;
+  }
+  .day-tab {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 8px 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+  }
+  .day-tab span {
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .day-tab strong {
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .day-tab.today span {
+    color: var(--blue);
+  }
+  .day-tab.active {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  .day-tab.active span,
+  .day-tab.active strong {
+    color: #fff;
+  }
+  .timetable-day,
+  .timetable-day.today {
+    display: none;
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+  .timetable-day.selected {
+    display: flex;
+  }
+  .timetable-day h3 {
+    display: none;
+  }
+  .timetable-class {
+    grid-template-columns: 92px 1fr;
+    grid-template-areas: "time title" "time room";
+    column-gap: 12px;
+    padding: 12px;
+  }
+  .timetable-class span {
+    grid-area: time;
+    align-self: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .timetable-class strong {
+    grid-area: title;
+    font-size: 13px;
+  }
+  .timetable-class small {
+    grid-area: room;
+    font-size: 11px;
   }
 }

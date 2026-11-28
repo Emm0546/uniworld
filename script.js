@@ -696,6 +696,7 @@ const weekPlan = [
 ];
 
 let shareNextText = "";
+let selectedDay = null; // phones show one day at a time
 
 /* WHATSAPP: UniWorld spreads through the class groups students already use. */
 function shareWhatsApp(text) {
@@ -733,10 +734,39 @@ function renderTimetable() {
     d.toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", o);
 
   wrap.replaceChildren();
+  if (selectedDay === null) selectedDay = dow < 5 ? dow : 0;
+  const tabs = document.getElementById("dayTabs");
+  tabs.replaceChildren();
+  const shortNames =
+    lang === "fr"
+      ? ["Lun", "Mar", "Mer", "Jeu", "Ven"]
+      : ["Mon", "Tue", "Wed", "Thu", "Fri"];
+  shortNames.forEach((name, i) => {
+    const b = document.createElement("button");
+    b.className =
+      "day-tab" +
+      (i === selectedDay ? " active" : "") +
+      (i === dow ? " today" : "");
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", String(i === selectedDay));
+    const s = document.createElement("span");
+    s.textContent = name;
+    const n = document.createElement("strong");
+    n.textContent = dayDate(i - dow).getDate();
+    b.append(s, n);
+    b.addEventListener("click", () => {
+      selectedDay = i;
+      renderTimetable();
+    });
+    tabs.append(b);
+  });
   weekPlan.forEach((classes, i) => {
     const d = dayDate(i - dow);
     const day = document.createElement("article");
-    day.className = "timetable-day" + (i === dow ? " today" : "");
+    day.className =
+      "timetable-day" +
+      (i === dow ? " today" : "") +
+      (i === selectedDay ? " selected" : "");
     const title = document.createElement("h3");
     title.append(cap(fmt(d, { weekday: "long" })));
     const sub = document.createElement("small");
@@ -757,6 +787,12 @@ function renderTimetable() {
       el.append(a, b, r);
       day.append(el);
     });
+    if (!classes.length) {
+      const empty = document.createElement("p");
+      empty.className = "day-empty";
+      empty.textContent = T("No classes");
+      day.append(empty);
+    }
     wrap.append(day);
   });
 

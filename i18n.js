@@ -100,6 +100,7 @@ const FR = {
   "Posting to IUA campus": "Publication sur le campus IUA",
   "Share post": "Publier",
   Tomorrow: "Demain",
+  "No classes": "Pas de cours",
   class: "cours",
   classes: "cours",
   reminder: "rappel",
